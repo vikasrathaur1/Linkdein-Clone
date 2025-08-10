@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connectify - Your Professional Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-left">
+            <a href="#" class="logo"><i class="fas fa-network-wired"></i> Connectify</a>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search">
+            </div>
+        </div>
+        <nav class="navbar-right">
+            <ul>
+                <li><a href="#" class="nav-item active" data-section="newsfeed"><i class="fas fa-home"></i><span>Home</span></a></li>
+                <li><a href="#" class="nav-item" data-section="my-network"><i class="fas fa-users"></i><span>My Network</span></a></li>
+                <li><a href="#" class="nav-item" data-section="jobs"><i class="fas fa-briefcase"></i><span>Jobs</span></a></li>
+                <li><a href="#" class="nav-item" data-section="messaging"><i class="fas fa-comment-dots"></i><span>Messaging</span></a></li>
+                <li><a href="#" class="nav-item" data-section="notifications"><i class="fas fa-bell"></i><span>Notifications</span></a></li>
+                <li class="profile-dropdown">
+                    <a href="#" class="nav-item" data-section="profile">
+                        <img src="https://i.pravatar.cc/150?img=6" alt="User Avatar" class="avatar-small">
+                        <span>Me <i class="fas fa-caret-down"></i></span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="#" data-section="profile">View Profile</a>
+                        <a href="#">Settings</a>
+                        <a href="#">Sign Out</a>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <aside class="left-sidebar">
+            <div class="profile-card">
+                <div class="profile-cover">
+                    <img src="https://placehold.co/600x200?text=User+Cover+Photo" alt="Cover Photo">
+                </div>
+                <div class="profile-info">
+                    <img src="https://i.pravatar.cc/150?img=6" alt="User Avatar" class="avatar-large">
+                    <h3>John Doe</h3>
+                    <p>Senior Software Engineer at Tech Solutions Inc.</p>
+                    <a href="#" class="view-profile-link" data-section="profile">View Profile</a>
+                </div>
+                <div class="profile-stats">
+                    <div>
+                        <span>Connections</span>
+                        <strong>500+</strong>
+                    </div>
+                    <div>
+                        <span>Views of your post</span>
+                        <strong>1,234</strong>
+                    </div>
+                </div>
+                <div class="profile-premium">
+                    <i class="fas fa-star"></i> Try Premium for free
+                </div>
+            </div>
+
+            <div class="recent-card">
+                <h4>Recent</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-hashtag"></i> webdevelopment</a></li>
+                    <li><a href="#"><i class="fas fa-hashtag"></i> javascript</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Product Managers Group</a></li>
+                </ul>
+            </div>
+
+            <div class="groups-card">
+                <h4>Groups</h4>
+                <ul>
+                    <li><a href="#"><i class="fas fa-users"></i> AI & Machine Learning</a></li>
+                    <li><a href="#"><i class="fas fa-users"></i> Frontend Developers</a></li>
+                </ul>
+                <a href="#" class="discover-more">Discover more <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </aside>
+
+        <section class="main-content">
+            <div id="newsfeed" class="content-section active">
+                <div class="create-post-card">
+                    <div class="post-input-area">
+                        <img src="https://i.pravatar.cc/150?img=6" alt="User Avatar" class="avatar-small">
+                        <input type="text" placeholder="Start a post" id="postInput" readonly>
+                    </div>
+                    <div class="post-actions">
+                        <button class="btn-icon" onclick="openModal('createPostModal')"><i class="fas fa-image"></i> Photo</button>
+                        <button class="btn-icon" onclick="openModal('createPostModal')"><i class="fas fa-video"></i> Video</button>
+                        <button class="btn-icon" onclick="openModal('createPostModal')"><i class="fas fa-calendar-alt"></i> Event</button>
+                        <button class="btn-icon" onclick="openModal('createPostModal')"><i class="fas fa-newspaper"></i> Write article</button>
+                    </div>
+                </div>
+
+                <div class="feed-separator"></div>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="User Avatar" class="avatar-small">
+                        <div class="post-info">
+                            <h4>Jane Smith <span class="follow-btn">+ Follow</span></h4>
+                            <p>Product Manager at Innovate Corp.</p>
+                            <span class="post-time">2h ago <i class="fas fa-globe-americas"></i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Excited to share that our new product feature, 'Collaborative Workspaces', is now live! It's designed to streamline team communication and project management. Check it out and let us know your thoughts!</p>
+                        <img src="https://picsum.photos/600/400?random=1" alt="Post Image" class="post-image">
+                    </div>
+                    <div class="post-stats">
+                        <span><i class="fas fa-thumbs-up"></i> 120</span>
+                        <span>25 comments</span>
+                        <span>10 shares</span>
+                    </div>
+                    <div class="post-actions-row">
+                        <button class="btn-action"><i class="fas fa-thumbs-up"></i> Like</button>
+                        <button class="btn-action"><i class="fas fa-comment"></i> Comment</button>
+                        <button class="btn-action"><i class="fas fa-share"></i> Share</button>
+                        <button class="btn-action"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <img src="https://i.pravatar.cc/150?img=2" alt="User Avatar" class="avatar-small">
+                        <div class="post-info">
+                            <h4>Michael Brown</h4>
+                            <p>Data Scientist at Global Analytics</p>
+                            <span class="post-time">5h ago <i class="fas fa-globe-americas"></i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Just finished an insightful webinar on the future of AI in healthcare. The potential for predictive analytics to revolutionize patient care is immense. What are your thoughts on this?</p>
+                    </div>
+                    <div class="post-stats">
+                        <span><i class="fas fa-thumbs-up"></i> 85</span>
+                        <span>15 comments</span>
+                        <span>5 shares</span>
+                    </div>
+                    <div class="post-actions-row">
+                        <button class="btn-action"><i class="fas fa-thumbs-up"></i> Like</button>
+                        <button class="btn-action"><i class="fas fa-comment"></i> Comment</button>
+                        <button class="btn-action"><i class="fas fa-share"></i> Share</button>
+                        <button class="btn-action"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <img src="https://i.pravatar.cc/150?img=3" alt="User Avatar" class="avatar-small">
+                        <div class="post-info">
+                            <h4>Sarah Lee</h4>
+                            <p>Marketing Specialist at Creative Minds Agency</p>
+                            <span class="post-time">1d ago <i class="fas fa-globe-americas"></i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Our latest campaign for 'Eco-Friendly Living' has officially launched! We're aiming to raise awareness about sustainable practices. Check out the full campaign details on our website!</p>
+                        <img src="https://picsum.photos/600/400?random=2" alt="Post Image" class="post-image">
+                    </div>
+                    <div class="post-stats">
+                        <span><i class="fas fa-thumbs-up"></i> 210</span>
+                        <span>40 comments</span>
+                        <span>20 shares</span>
+                    </div>
+                    <div class="post-actions-row">
+                        <button class="btn-action"><i class="fas fa-thumbs-up"></i> Like</button>
+                        <button class="btn-action"><i class="fas fa-comment"></i> Comment</button>
+                        <button class="btn-action"><i class="fas fa-share"></i> Share</button>
+                        <button class="btn-action"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <img src="https://i.pravatar.cc/150?img=4" alt="User Avatar" class="avatar-small">
+                        <div class="post-info">
+                            <h4>David Chen</h4>
+                            <p>Software Developer at Innovate Corp.</p>
+                            <span class="post-time">2d ago <i class="fas fa-globe-americas"></i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>Just wrapped up a challenging but rewarding sprint! Proud of the team's dedication and the progress we made on the new backend services. Time for a well-deserved break!</p>
+                    </div>
+                    <div class="post-stats">
+                        <span><i class="fas fa-thumbs-up"></i> 98</span>
+                        <span>18 comments</span>
+                        <span>7 shares</span>
+                    </div>
+                    <div class="post-actions-row">
+                        <button class="btn-action"><i class="fas fa-thumbs-up"></i> Like</button>
+                        <button class="btn-action"><i class="fas fa-comment"></i> Comment</button>
+                        <button class="btn-action"><i class="fas fa-share"></i> Share</button>
+                        <button class="btn-action"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                </article>
+
+                <article class="post-card">
+                    <div class="post-header">
+                        <img src="https://i.pravatar.cc/150?img=5" alt="User Avatar" class="avatar-small">
+                        <div class="post-info">
+                            <h4>Emily White</h4>
+                            <p>HR Manager at Global Solutions</p>
+                            <span class="post-time">3d ago <i class="fas fa-globe-americas"></i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>We're hiring for several key roles in our engineering and marketing departments! If you're passionate about innovation and looking for a dynamic team, check out our careers page. Link in bio!</p>
+                        <img src="https://picsum.photos/600/400?random=3" alt="Post Image" class="post-image">
+                    </div>
+                    <div class="post-stats">
+                        <span><i class="fas fa-thumbs-up"></i> 150</span>
+                        <span>30 comments</span>
+                        <span>12 shares</span>
+                    </div>
+                    <div class="post-actions-row">
+                        <button class="btn-action"><i class="fas fa-thumbs-up"></i> Like</button>
+                        <button class="btn-action"><i class="fas fa-comment"></i> Comment</button>
+                        <button class="btn-action"><i class="fas fa-share"></i> Share</button>
+                        <button class="btn-action"><i class="fas fa-paper-plane"></i> Send</button>
+                    </div>
+                </article>
+
+                <button class="load-more-btn">Load More Posts</button>
+            </div>
+
+            <div id="my-network" class="content-section">
+                <h2>My Network</h2>
+                <p>Manage your connections, invitations, and grow your professional network.</p>
+                <div class="network-stats">
+                    <div class="stat-item">
+                        <h3>345</h3>
+                        <p>Connections</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>12</h3>
+                        <p>Pending Invitations</p>
+                    </div>
+                </div>
+                <h3>People you may know</h3>
+                <div class="people-suggestions-grid">
+                    <div class="suggestion-card">
+                        <img src="https://placehold.co/600x200?text=User+Cover" alt="Cover Photo" class="suggestion-cover">
+                        <img src="https://i.pravatar.cc/150?img=7" alt="User Avatar" class="suggestion-avatar">
+                        <h4>Robert Johnson</h4>
+                        <p>UX Designer at Creative Solutions</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <img src="https://placehold.co/600x200?text=User+Cover" alt="Cover Photo" class="suggestion-cover">
+                        <img src="https://i.pravatar.cc/150?img=8" alt="User Avatar" class="suggestion-avatar">
+                        <h4>Laura Davis</h4>
+                        <p>Senior Marketing Manager</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <img src="https://placehold.co/600x200?text=User+Cover" alt="Cover Photo" class="suggestion-cover">
+                        <img src="https://i.pravatar.cc/150?img=9" alt="User Avatar" class="suggestion-avatar">
+                        <h4>Chris Evans</h4>
+                        <p>Full Stack Developer</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <img src="https://placehold.co/600x200?text=User+Cover" alt="Cover Photo" class="suggestion-cover">
+                        <img src="https://i.pravatar.cc/150?img=10" alt="User Avatar" class="suggestion-avatar">
+                        <h4>Olivia Wilson</h4>
+                        <p>Project Manager</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <img src="https://placehold.co/600x200?text=User+Cover" alt="Cover Photo" class="suggestion-cover">
+                        <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="suggestion-avatar">
+                        <h4>Daniel Martinez</h4>
+                        <p>Data Analyst</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                    <div class="suggestion-card">
+                        <img src="https://placehold.co/600x200?text=User+Cover" alt="Cover Photo" class="suggestion-cover">
+                        <img src="https://i.pravatar.cc/150?img=12" alt="User Avatar" class="suggestion-avatar">
+                        <h4>Sophia Garcia</h4>
+                        <p>Content Strategist</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                </div>
+                <button class="load-more-btn">Show More Suggestions</button>
+            </div>
+
+            <div id="jobs" class="content-section">
+                <h2>Job Board</h2>
+                <div class="job-search-filters">
+                    <input type="text" placeholder="Search by title, keyword, or company" class="search-input">
+                    <select class="filter-select">
+                        <option value="">Location</option>
+                        <option value="remote">Remote</option>
+                        <option value="new-york">New York</option>
+                        <option value="london">London</option>
+                    </select>
+                    <select class="filter-select">
+                        <option value="">Job Type</option>
+                        <option value="full-time">Full-time</option>
+                        <option value="part-time">Part-time</option>
+                        <option value="contract">Contract</option>
+                    </select>
+                    <button class="btn btn-primary">Search Jobs</button>
+                </div>
+
+                <div class="job-listings">
+                    <div class="job-listing-card">
+                        <h3>Senior Frontend Developer</h3>
+                        <p>Tech Solutions Inc. &bull; Remote</p>
+                        <p class="job-description">We are looking for a highly skilled Senior Frontend Developer to join our dynamic team. You will be responsible for developing and implementing user interface components using modern web technologies.</p>
+                        <div class="job-meta">
+                            <span><i class="fas fa-clock"></i> Posted 1 day ago</span>
+                            <span><i class="fas fa-users"></i> 50+ applicants</span>
+                        </div>
+                        <button class="btn btn-primary">Easy Apply</button>
+                    </div>
+                    <div class="job-listing-card">
+                        <h3>Product Manager</h3>
+                        <p>Innovate Corp. &bull; New York, NY</p>
+                        <p class="job-description">Innovate Corp. is seeking an experienced Product Manager to lead the development of our next-generation SaaS platform. You will define product vision, strategy, and roadmap.</p>
+                        <div class="job-meta">
+                            <span><i class="fas fa-clock"></i> Posted 3 days ago</span>
+                            <span><i class="fas fa-users"></i> 120+ applicants</span>
+                        </div>
+                        <button class="btn btn-outline">Apply</button>
+                    </div>
+                    <div class="job-listing-card">
+                        <h3>Data Scientist</h3>
+                        <p>Global Analytics &bull; London, UK</p>
+                        <p class="job-description">Join Global Analytics as a Data Scientist to work on challenging problems using large datasets. You will be responsible for building predictive models and deriving actionable insights.</p>
+                        <div class="job-meta">
+                            <span><i class="fas fa-clock"></i> Posted 5 days ago</span>
+                            <span><i class="fas fa-users"></i> 80+ applicants</span>
+                        </div>
+                        <button class="btn btn-primary">Easy Apply</button>
+                    </div>
+                    <div class="job-listing-card">
+                        <h3>UX/UI Designer</h3>
+                        <p>Creative Minds Agency &bull; Remote</p>
+                        <p class="job-description">We are seeking a talented UX/UI Designer to create intuitive and aesthetically pleasing user interfaces for our diverse client base. Strong portfolio required.</p>
+                        <div class="job-meta">
+                            <span><i class="fas fa-clock"></i> Posted 1 week ago</span>
+                            <span><i class="fas fa-users"></i> 60+ applicants</span>
+                        </div>
+                        <button class="btn btn-outline">Apply</button>
+                    </div>
+                    <div class="job-listing-card">
+                        <h3>DevOps Engineer</h3>
+                        <p>Cloud Solutions Ltd. &bull; Dublin, Ireland</p>
+                        <p class="job-description">Cloud Solutions is looking for a skilled DevOps Engineer to manage our cloud infrastructure and CI/CD pipelines. Experience with AWS/Azure and Kubernetes is a plus.</p>
+                        <div class="job-meta">
+                            <span><i class="fas fa-clock"></i> Posted 2 weeks ago</span>
+                            <span><i class="fas fa-users"></i> 90+ applicants</span>
+                        </div>
+                        <button class="btn btn-primary">Easy Apply</button>
+                    </div>
+                    <button class="load-more-btn">Load More Jobs</button>
+                </div>
+            </div>
+
+            <div id="messaging" class="content-section">
+                <h2>Messaging</h2>
+                <p>This is where your messages would appear. Start a new conversation or reply to existing ones.</p>
+                <div class="message-list">
+                    <div class="message-preview">
+                        <img src="https://i.pravatar.cc/150?img=13" alt="User Avatar" class="avatar-small">
+                        <div class="message-info">
+                            <h4>Alex Johnson</h4>
+                            <p>Hey, are you free for a quick chat about the project?</p>
+                            <span>10m ago</span>
+                        </div>
+                    </div>
+                    <div class="message-preview">
+                        <img src="https://i.pravatar.cc/150?img=14" alt="User Avatar" class="avatar-small">
+                        <div class="message-info">
+                            <h4>Connectify Support</h4>
+                            <p>Welcome to Connectify! Here are some tips to get started.</p>
+                            <span>1h ago</span>
+                        </div>
+                    </div>
+                    <div class="message-preview">
+                        <img src="https://i.pravatar.cc/150?img=15" alt="User Avatar" class="avatar-small">
+                        <div class="message-info">
+                            <h4>Team Meeting</h4>
+                            <p>Reminder: Team meeting tomorrow at 10 AM.</p>
+                            <span>Yesterday</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-primary">Start New Message</button>
+            </div>
+
+            <div id="notifications" class="content-section">
+                <h2>Notifications</h2>
+                <p>Stay updated with what's happening in your network.</p>
+                <div class="notification-list">
+                    <div class="notification-item">
+                        <img src="https://i.pravatar.cc/150?img=16" alt="User Avatar" class="avatar-small">
+                        <p><strong>Mark Taylor</strong> liked your post.</p>
+                        <span>2h ago</span>
+                    </div>
+                    <div class="notification-item">
+                        <img src="https://i.pravatar.cc/150?img=17" alt="User Avatar" class="avatar-small">
+                        <p><strong>Jessica Adams</strong> commented on your post.</p>
+                        <span>5h ago</span>
+                    </div>
+                    <div class="notification-item">
+                        <img src="https://i.pravatar.cc/150?img=18" alt="User Avatar" class="avatar-small">
+                        <p><strong>Connectify Jobs</strong> has new job recommendations for you.</p>
+                        <span>1d ago</span>
+                    </div>
+                    <div class="notification-item">
+                        <img src="https://i.pravatar.cc/150?img=19" alt="User Avatar" class="avatar-small">
+                        <p><strong>Your connection, Sarah Lee,</strong> posted an update.</p>
+                        <span>2d ago</span>
+                    </div>
+                </div>
+                <button class="load-more-btn">Load More Notifications</button>
+            </div>
+
+            <div id="profile" class="content-section">
+                <div class="profile-header-section">
+                    <img src="https://placehold.co/900x300?text=John+Doe's+Cover+Photo" alt="Cover Photo" class="profile-cover-large">
+                    <div class="profile-details-top">
+                        <img src="https://i.pravatar.cc/150?img=6" alt="User Avatar" class="profile-avatar-large">
+                        <div class="profile-actions">
+                            <button class="btn btn-primary">Open to</button>
+                            <button class="btn btn-outline">Add profile section</button>
+                            <button class="btn btn-outline">More <i class="fas fa-caret-down"></i></button>
+                        </div>
+                    </div>
+                    <div class="profile-summary">
+                        <h2>John Doe</h2>
+                        <p class="profile-headline">Senior Software Engineer at Tech Solutions Inc. | Passionate about scalable solutions and clean code.</p>
+                        <p class="profile-location"><i class="fas fa-map-marker-alt"></i> San Francisco Bay Area &bull; <a href="#">Contact info</a></p>
+                        <p class="profile-connections">500+ connections</p>
+                        <button class="btn btn-primary connect-btn">Message</button>
+                        <button class="btn btn-outline">More</button>
+                    </div>
+                </div>
+
+                <div class="profile-section-card">
+                    <h3>About</h3>
+                    <p>Highly motivated and results-oriented Senior Software Engineer with 8+ years of experience in developing robust and scalable web applications. Proficient in JavaScript, React, Node.js, and cloud platforms. Strong advocate for agile methodologies and continuous improvement. Seeking to leverage expertise in a challenging role that fosters innovation and growth.</p>
+                </div>
+
+                <div class="profile-section-card">
+                    <h3>Experience</h3>
+                    <div class="experience-item">
+                        <h4>Senior Software Engineer</h4>
+                        <p>Tech Solutions Inc. &bull; Full-time</p>
+                        <p>Jan 2020 – Present &bull; 4 yrs 8 mos</p>
+                        <p>San Francisco Bay Area</p>
+                        <ul>
+                            <li>Led development of critical microservices, improving system performance by 30%.</li>
+                            <li>Mentored junior developers and conducted code reviews.</li>
+                            <li>Implemented CI/CD pipelines, reducing deployment time by 50%.</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <h4>Software Engineer</h4>
+                        <p>Web Innovators LLC &bull; Full-time</p>
+                        <p>Mar 2017 – Dec 2019 &bull; 2 yrs 10 mos</p>
+                        <p>Seattle, WA</p>
+                        <ul>
+                            <li>Developed responsive user interfaces using React and Redux.</li>
+                            <li>Collaborated with product teams to translate requirements into technical specifications.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="profile-section-card">
+                    <h3>Education</h3>
+                    <div class="education-item">
+                        <h4>University of California, Berkeley</h4>
+                        <p>Master of Science (M.S.), Computer Science</p>
+                        <p>2015 – 2017</p>
+                    </div>
+                    <div class="education-item">
+                        <h4>University of Washington</h4>
+                        <p>Bachelor of Science (B.S.), Computer Engineering</p>
+                        <p>2011 – 2015</p>
+                    </div>
+                </div>
+
+                <div class="profile-section-card">
+                    <h3>Skills</h3>
+                    <div class="skills-list">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React.js</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Microservices</span>
+                        <span class="skill-tag">Agile Methodologies</span>
+                        <span class="skill-tag">SQL</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Team Leadership</span>
+                    </div>
+                    <button class="btn btn-outline">Show all 20 skills</button>
+                </div>
+
+                <div class="profile-section-card">
+                    <h3>Endorsements</h3>
+                    <div class="endorsement-item">
+                        <img src="https://i.pravatar.cc/150?img=20" alt="User Avatar" class="avatar-small">
+                        <p><strong>Maria Garcia</strong> endorsed you for <strong>React.js</strong></p>
+                        <button class="btn btn-outline endorse-btn">Endorse</button>
+                    </div>
+                    <div class="endorsement-item">
+                        <img src="https://i.pravatar.cc/150?img=21" alt="User Avatar" class="avatar-small">
+                        <p><strong>Tom Wilson</strong> endorsed you for <strong>Node.js</strong></p>
+                        <button class="btn btn-outline endorse-btn">Endorse</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="right-sidebar">
+            <div class="sidebar-card">
+                <h4>Edit public profile & URL</h4>
+                <h4>Add profile in another language</h4>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>Who's viewed your profile</h4>
+                <p>50 people</p>
+            </div>
+
+            <div class="sidebar-card">
+                <h4>Suggested for you</h4>
+                <div class="suggestion-item">
+                    <img src="https://i.pravatar.cc/150?img=22" alt="User Avatar" class="avatar-small">
+                    <div>
+                        <h5>Anna Lee</h5>
+                        <p>Marketing Manager</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                </div>
+                <div class="suggestion-item">
+                    <img src="https://i.pravatar.cc/150?img=23" alt="User Avatar" class="avatar-small">
+                    <div>
+                        <h5>Ben Carter</h5>
+                        <p>Data Analyst</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                </div>
+                <div class="suggestion-item">
+                    <img src="https://i.pravatar.cc/150?img=24" alt="User Avatar" class="avatar-small">
+                    <div>
+                        <h5>Chloe Green</h5>
+                        <p>HR Specialist</p>
+                        <button class="btn btn-outline connect-btn">Connect</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-card ad-card">
+                <p>Ad</p>
+                <img src="https://placehold.co/300x250?text=Your+Ad+Here" alt="Advertisement">
+                <p>Promote your business on Connectify!</p>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Accessibility</a>
+            <a href="#">Help Center</a>
+            <a href="#">Privacy & Terms</a>
+            <a href="#">Ad Choices</a>
+            <a href="#">Advertising</a>
+            <a href="#">Business Services</a>
+            <a href="#">Get the Connectify app</a>
+            <a href="#">More</a>
+        </div>
+        <p>&copy; 2023 Connectify. All rights reserved.</p>
+    </footer>
+
+    <!-- Modals -->
+    <div id="createPostModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" onclick="closeModal('createPostModal')">&times;</span>
+            <h2>Create a post</h2>
+            <div class="modal-user-info">
+                <img src="https://i.pravatar.cc/150?img=6" alt="User Avatar" class="avatar-small">
+                <span>John Doe</span>
+            </div>
+            <textarea id="postContent" placeholder="What do you want to talk about?" rows="6"></textarea>
+            <div class="modal-actions">
+                <button class="btn-icon"><i class="fas fa-image"></i></button>
+                <button class="btn-icon"><i class="fas fa-video"></i></button>
+                <button class="btn-icon"><i class="fas fa-calendar-alt"></i></button>
+                <button class="btn btn-primary" id="postButton">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
